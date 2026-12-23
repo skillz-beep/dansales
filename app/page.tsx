@@ -1,4 +1,6 @@
 import HeroSlider from "./components/HeroSlider";
+import VehicleEnquiryForm from "./components/VehicleEnquiryForm";
+import VehicleInventory from "./components/VehicleInventory";
 
 const phone = "250791831378";
 
@@ -61,7 +63,7 @@ export default function Home() {
             <img
               src="/dansales-logo.webp"
               alt="DANSales Logo"
-              className="h-14 w-auto max-w-[190px] rounded object-contain"
+              className="h-[58px] w-auto max-w-[220px] object-contain"
             />
           </a>
 
@@ -100,66 +102,7 @@ export default function Home() {
 
       <HeroSlider />
 
-      <section className="mx-auto max-w-[1400px] px-5 py-16 lg:px-10">
-        <div className="rounded-2xl border border-white/10 bg-[#101923] p-6 md:p-10">
-          <div className="mb-8">
-            <p className="text-xs font-bold tracking-[0.25em] text-[#42D6C0]">
-              FIND YOUR NEXT VEHICLE
-            </p>
-            <h2 className="mt-3 text-3xl font-black">Start Your Search</h2>
-            <p className="mt-2 text-sm text-slate-400">
-              Tell us what you're looking for and our team will help you.
-            </p>
-          </div>
-
-          <div className="grid gap-5 md:grid-cols-3">
-            <div>
-              <label htmlFor="condition" className="mb-2 block text-xs font-bold text-slate-300">
-                VEHICLE CONDITION
-              </label>
-              <select
-                id="condition"
-                defaultValue=""
-                className="w-full rounded-lg border border-white/10 bg-[#080E15] p-4 text-sm text-white outline-none focus:border-[#42D6C0]"
-              >
-                <option value="" disabled>Select condition</option>
-                <option>Brand New</option>
-                <option>Used</option>
-                <option>Either</option>
-              </select>
-            </div>
-
-            <div>
-              <label htmlFor="type" className="mb-2 block text-xs font-bold text-slate-300">
-                VEHICLE TYPE
-              </label>
-              <select
-                id="type"
-                defaultValue=""
-                className="w-full rounded-lg border border-white/10 bg-[#080E15] p-4 text-sm text-white outline-none focus:border-[#42D6C0]"
-              >
-                <option value="" disabled>Select vehicle type</option>
-                <option>SUV / 4x4</option>
-                <option>Sedan</option>
-                <option>Pickup Truck</option>
-                <option>Hatchback</option>
-                <option>Other</option>
-              </select>
-            </div>
-
-            <div className="flex items-end">
-              <a
-                href={`https://wa.me/${phone}?text=${encodeURIComponent(
-                  "Hello DANSales, I am looking for a vehicle. Please help me."
-                )}`}
-                className="flex w-full items-center justify-center rounded-full bg-[#42D6C0] p-4 text-sm font-black text-black transition hover:bg-white"
-              >
-                SEARCH VEHICLES →
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+      <VehicleEnquiryForm />
 
       <section id="benefits" className="mx-auto max-w-[1400px] px-5 lg:px-10">
         <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-4">
@@ -175,6 +118,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <VehicleInventory />
 
       <section id="vehicles" className="mx-auto max-w-[1400px] px-5 py-24 lg:px-10">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
