@@ -47,7 +47,6 @@ export async function GET(request: Request) {
       method: "GET",
       headers: {
         apikey: config.publishableKey,
-        Authorization: "Bearer " + config.publishableKey,
       },
       cache: "no-store",
     });

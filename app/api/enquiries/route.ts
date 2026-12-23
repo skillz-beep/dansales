@@ -79,7 +79,6 @@ export async function POST(request: Request) {
       cache: "no-store",
       headers: {
         apikey: config.publishableKey,
-        Authorization: "Bearer " + config.publishableKey,
         "Content-Type": "application/json",
         Prefer: "return=minimal",
       },
