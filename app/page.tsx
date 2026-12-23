@@ -1,6 +1,7 @@
 import HeroSlider from "./components/HeroSlider";
 import VehicleEnquiryForm from "./components/VehicleEnquiryForm";
 import VehicleInventory from "./components/VehicleInventory";
+import { connection } from "next/server";
 
 const phone = "250791831378";
 
@@ -54,7 +55,9 @@ const vehicles = [
   },
 ];
 
-export default function Home() {
+export default async function Home() {
+  await connection();
+
   return (
     <main className="min-h-screen overflow-hidden bg-[#070B10] text-white">
       <header className="sticky top-0 z-50 border-b border-white/10 bg-[#070B10]/95 backdrop-blur-xl">
