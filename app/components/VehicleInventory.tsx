@@ -85,7 +85,7 @@ export default function VehicleInventory() {
 
     async function loadInventory() {
       try {
-        const response = await fetch("/api/vehicles", {
+        const response = await fetch("/api/vehicles?limit=8", {
           method: "GET",
           cache: "no-store",
           signal: controller.signal,

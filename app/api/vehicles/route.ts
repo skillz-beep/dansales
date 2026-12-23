@@ -17,7 +17,7 @@ type VehicleRow = {
   is_featured: boolean;
 };
 
-export async function GET() {
+export async function GET(request: Request) {
   const config = getSupabaseRestConfig();
 
   if (!config) {
@@ -27,13 +27,19 @@ export async function GET() {
     );
   }
 
+  const requestUrl = new URL(request.url);
+  const requestedLimit = Number(requestUrl.searchParams.get("limit") || "8");
+  const limit = Number.isFinite(requestedLimit)
+    ? Math.min(12, Math.max(1, Math.floor(requestedLimit)))
+    : 8;
+
   const query = new URLSearchParams({
     select:
       "id,title,make,model,year,price,currency,vehicle_condition,vehicle_type,mileage_km,transmission,fuel_type,image_urls,is_featured",
     is_published: "eq.true",
     status: "eq.available",
     order: "is_featured.desc,created_at.desc",
-    limit: "8",
+    limit: String(limit),
   });
 
   try {
