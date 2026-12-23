@@ -59,11 +59,18 @@ export default function Home() {
     <main className="min-h-screen overflow-hidden bg-[#070B10] text-white">
       <header className="sticky top-0 z-50 border-b border-white/10 bg-[#070B10]/95 backdrop-blur-xl">
         <nav className="mx-auto flex max-w-[1400px] items-center justify-between px-5 py-3 lg:px-10">
-          <a href="#" className="shrink-0">
+          <a
+            href="#"
+            aria-label="DANSales home"
+            className="shrink-0 rounded-md border border-white/15 bg-white px-2 py-1 shadow-lg shadow-black/20"
+          >
             <img
-              src="/dansales-logo.webp"
-              alt="DANSales Logo"
-              className="h-[58px] w-auto max-w-[220px] object-contain"
+              src="/dansales-brandmark.png"
+              alt="DANSales — Connect. Buy. Grow."
+              width={460}
+              height={134}
+              fetchPriority="high"
+              className="block h-auto w-[160px] object-contain sm:w-[190px] lg:w-[220px]"
             />
           </a>
 

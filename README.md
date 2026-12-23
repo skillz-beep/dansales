@@ -95,3 +95,7 @@ The homepage automatically displays published, available vehicles. Enquiries sub
 ## Notes
 
 Generated build output and installed dependencies are intentionally excluded from Git. Install dependencies with \`npm install\` after cloning the repository.
+
+## MISMA website widget
+
+The MISMA widget is loaded globally from `app/layout.tsx` using Next.js Script with the `afterInteractive` strategy, so it is available across all routes. Its site key and Supabase Edge Function endpoint are configured on that global script element.
