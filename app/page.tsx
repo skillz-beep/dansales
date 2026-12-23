@@ -1,7 +1,7 @@
 import HeroSlider from "./components/HeroSlider";
 import VehicleEnquiryForm from "./components/VehicleEnquiryForm";
 import VehicleInventory from "./components/VehicleInventory";
-import { connection } from "next/server";
+import { Suspense } from "react";
 
 const phone = "250791831378";
 
@@ -55,9 +55,7 @@ const vehicles = [
   },
 ];
 
-export default async function Home() {
-  await connection();
-
+export default function Home() {
   return (
     <main className="min-h-screen overflow-hidden bg-[#070B10] text-white">
       <header className="sticky top-0 z-50 border-b border-white/10 bg-[#070B10]/95 backdrop-blur-xl">
@@ -122,7 +120,21 @@ export default async function Home() {
         </div>
       </section>
 
-      <VehicleInventory />
+      <Suspense fallback={
+        <section className="mx-auto max-w-[1400px] px-5 pt-20 lg:px-10">
+          <div className="mb-10">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#42D6C0]">LIVE FROM OUR INVENTORY</p>
+            <h2 className="mt-3 text-3xl font-black md:text-4xl">Available Vehicles</h2>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {[1, 2, 3, 4].map((item) => (
+              <div key={item} className="h-72 animate-pulse rounded-xl border border-white/10 bg-[#101923]" />
+            ))}
+          </div>
+        </section>
+      }>
+        <VehicleInventory />
+      </Suspense>
 
       <section id="vehicles" className="mx-auto max-w-[1400px] px-5 py-24 lg:px-10">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
