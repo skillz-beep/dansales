@@ -57,6 +57,8 @@ type VehicleForm = {
   is_featured: boolean;
 };
 
+const APPROVED_ADMIN_EMAIL = "danmuneza3@gmail.com";
+
 const emptyForm: VehicleForm = {
   title: "",
   make: "",
@@ -126,8 +128,9 @@ export default function AdminDashboard() {
   const [supabase, setSupabase] = useState<SupabaseClient | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const [checkingSession, setCheckingSession] = useState(true);
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState("danmuneza3@gmail.com");
   const [password, setPassword] = useState("");
+  const [authMode, setAuthMode] = useState<"signin" | "signup">("signin");
   const [loginBusy, setLoginBusy] = useState(false);
   const [activeTab, setActiveTab] = useState<"vehicles" | "enquiries">("vehicles");
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
@@ -232,6 +235,60 @@ export default function AdminDashboard() {
       setUser(data.user);
       setPassword("");
       setNotice({ text: "Welcome to the DANSales admin dashboard.", success: true });
+    }
+
+    setLoginBusy(false);
+  }
+
+  async function handleSignUp(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!supabase) return;
+
+    if (email.trim().toLowerCase() !== APPROVED_ADMIN_EMAIL) {
+      setNotice({
+        text: "Admin registration is restricted to " + APPROVED_ADMIN_EMAIL + ".",
+        success: false,
+      });
+      return;
+    }
+
+    if (password.length < 12) {
+      setNotice({
+        text: "Use a password with at least 12 characters.",
+        success: false,
+      });
+      return;
+    }
+
+    setLoginBusy(true);
+    setNotice(null);
+
+    const { data, error } = await supabase.auth.signUp({
+      email: APPROVED_ADMIN_EMAIL,
+      password,
+      options: {
+        emailRedirectTo: window.location.origin + "/admin",
+      },
+    });
+
+    if (error) {
+      setNotice({ text: error.message, success: false });
+    } else {
+      setPassword("");
+      setAuthMode("signin");
+
+      if (data.session && data.user?.app_metadata?.role === "admin") {
+        setUser(data.user);
+        setNotice({
+          text: "Administrator account created. You are now signed in.",
+          success: true,
+        });
+      } else {
+        setNotice({
+          text: "Account created. Check " + APPROVED_ADMIN_EMAIL + " for the confirmation email, confirm the address, then sign in here. Supabase assigns administrator access automatically to this approved email.",
+          success: true,
+        });
+      }
     }
 
     setLoginBusy(false);
@@ -448,11 +505,13 @@ export default function AdminDashboard() {
         ) : !user ? (
           <div className="mx-auto max-w-md rounded-2xl border border-white/10 bg-[#101923] p-7 sm:p-9">
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#42D6C0]">SECURE ACCESS</p>
-            <h1 className="mt-3 text-3xl font-black">Admin sign in</h1>
+            <h1 className="mt-3 text-3xl font-black">{authMode === "signin" ? "Admin sign in" : "Create admin account"}</h1>
             <p className="mt-3 text-sm leading-6 text-slate-400">
-              Sign in with the administrator account created for DANSales.
+              {authMode === "signin"
+                ? "Sign in with the DANSales administrator account."
+                : "The first admin account is restricted to " + APPROVED_ADMIN_EMAIL + ". Verify that email address to activate access."}
             </p>
-            <form onSubmit={handleLogin} className="mt-8 space-y-5">
+            <form onSubmit={authMode === "signin" ? handleLogin : handleSignUp} className="mt-8 space-y-5">
               <div>
                 <label className={labelClass} htmlFor="admin-email">Email address</label>
                 <input
@@ -461,7 +520,8 @@ export default function AdminDashboard() {
                   type="email"
                   autoComplete="username"
                   required
-                  value={email}
+                  readOnly={authMode === "signup"}
+                  value={authMode === "signup" ? APPROVED_ADMIN_EMAIL : email}
                   onChange={(event) => setEmail(event.target.value)}
                   placeholder="admin@example.com"
                 />
@@ -474,17 +534,31 @@ export default function AdminDashboard() {
                   type="password"
                   autoComplete="current-password"
                   required
+                  minLength={authMode === "signup" ? 12 : 1}
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
-                  placeholder="Your password"
+                  placeholder={authMode === "signup" ? "Create a password (12+ characters)" : "Your password"}
                 />
               </div>
               <button className={buttonClass + " w-full"} type="submit" disabled={loginBusy || !supabase}>
-                {loginBusy ? "SIGNING IN…" : "SIGN IN →"}
+                {loginBusy
+                  ? authMode === "signin" ? "SIGNING IN…" : "CREATING ACCOUNT…"
+                  : authMode === "signin" ? "SIGN IN →" : "CREATE ADMIN ACCOUNT →"}
               </button>
             </form>
+            <button
+              type="button"
+              onClick={() => {
+                setAuthMode(authMode === "signin" ? "signup" : "signin");
+                setPassword("");
+                setNotice(null);
+              }}
+              className="mt-5 w-full text-center text-xs font-bold text-[#42D6C0] transition hover:text-white"
+            >
+              {authMode === "signin" ? "Create the first admin account" : "Already registered? Sign in"}
+            </button>
             <p className="mt-6 text-xs leading-6 text-slate-500">
-              Access is limited to accounts with the administrator role. Customer accounts cannot manage vehicle listings.
+              Only {APPROVED_ADMIN_EMAIL} is allowed to register as the first administrator. Vehicle-management access is enforced by Supabase Auth and Row Level Security.
             </p>
           </div>
         ) : !isAdmin ? (
