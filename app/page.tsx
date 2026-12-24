@@ -234,28 +234,34 @@ export default function Home() {
             <span className="text-xs font-semibold uppercase tracking-widest text-slate-500">Featured story</span>
           </div>
 
-          <article className="grid overflow-hidden rounded-2xl border border-white/10 bg-[#101923] md:grid-cols-2">
-            <a href="/news/rwanda-f1-grand-prix-bugesera" className="group relative min-h-[250px] overflow-hidden md:min-h-[360px]" aria-label="Read Rwanda's planned Formula 1 Grand Prix story">
+          <article className="mx-auto w-full max-w-3xl overflow-hidden rounded-xl border border-white/10 bg-white text-[#18212B] shadow-2xl shadow-black/20">
+            <a
+              href="/news/rwanda-f1-grand-prix-bugesera"
+              className="group block aspect-[16/9] w-full overflow-hidden bg-[#DCE3E5]"
+              aria-label="Read Rwanda's planned Formula 1 Grand Prix story"
+            >
               <img
-                src="https://cevr.rw/_next/image?url=%2Fblogs%2Frwanda-set-to-make-history-with-african-grand-prix-in-bugesera%2Fcover.jpg&w=3840&q=75"
-                alt="Illustrative cover for Rwanda's planned Formula 1 Grand Prix in Bugesera"
-                className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                src="https://cevr.rw/_next/image?url=%2Fblogs%2Frwanda-set-to-make-history-with-formula-1-african-grand-prix-in-bugesera%2Fcover.jpg&w=3840&q=75"
+                alt="Aerial rendering of the proposed Formula 1 circuit in Bugesera, Rwanda"
+                className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
             </a>
-            <div className="flex flex-col justify-center p-7 sm:p-10">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#42D6C0]">RWANDA • MOTORSPORT</p>
-              <h3 className="mt-4 text-2xl font-black leading-tight sm:text-3xl">
+            <div className="p-6 sm:p-8">
+              <p className="text-xs font-medium uppercase tracking-[0.28em] text-[#65717B]">
+                OCTOBER 14, 2026
+              </p>
+              <h3 className="mt-5 text-2xl font-semibold leading-[1.35] tracking-tight sm:text-3xl">
                 Rwanda Set to Make History with Formula 1 African Grand Prix in Bugesera
               </h3>
-              <p className="mt-4 text-sm leading-7 text-slate-400">
-                A landmark opportunity for Rwanda, African motorsport and the country's growing international profile.
-                Discover what the proposed circuit could mean for mobility, investment and local businesses.
+              <p className="mt-5 text-base leading-7 text-[#68737D] sm:text-lg">
+                A landmark moment for Rwanda! The planned F1 circuit in Bugesera could boost tourism, attract investment,
+                and showcase Rwanda globally. DANSales celebrates this milestone, driving innovation and progress in
+                automotive mobility.
               </p>
               <a
                 href="/news/rwanda-f1-grand-prix-bugesera"
-                className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-[#42D6C0] transition hover:gap-3 hover:text-white"
+                className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#168D78] transition hover:gap-3 hover:text-[#075E50]"
               >
                 READ THE ARTICLE <span aria-hidden="true">→</span>
               </a>
