@@ -337,7 +337,7 @@ export default function Home() {
       <footer className="border-t border-white/10 bg-[#05080C] px-5 pb-8 pt-14 lg:px-10">
         <div className="mx-auto grid max-w-[1400px] gap-10 md:grid-cols-3">
           <div>
-            <img src="/dansales-logo.webp" alt="DANSales" className="w-56 rounded bg-white p-2" />
+            <p className="text-2xl font-black tracking-tight text-white">DAN<span className="text-[#42D6C0]">Sales</span></p>
             <p className="mt-5 max-w-sm text-sm leading-7 text-slate-500">
               Connecting customers with vehicle opportunities. Connect. Buy. Grow.
             </p>
