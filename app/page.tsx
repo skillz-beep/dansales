@@ -241,7 +241,7 @@ export default function Home() {
               aria-label="Read Rwanda's planned Formula 1 Grand Prix story"
             >
               <img
-                src="https://cevr.rw/_next/image?url=%2Fblogs%2Frwanda-set-to-make-history-with-formula-1-african-grand-prix-in-bugesera%2Fcover.jpg&w=3840&q=75"
+                src="/f1.webp"
                 alt="Aerial rendering of the proposed Formula 1 circuit in Bugesera, Rwanda"
                 className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
                 loading="lazy"
