@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 const articleImage =
-  "https://cevr.rw/_next/image?url=%2Fblogs%2Frwanda-set-to-make-history-with-formula-1-african-grand-prix-in-bugesera%2Fcover.jpg&w=3840&q=75";
+  "/f1.webp";
 
 export const metadata: Metadata = {
   title: "Rwanda Set to Make History with Formula 1 African Grand Prix in Bugesera | DANSales",
