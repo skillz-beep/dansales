@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 const slides = [
   {
     image: "/dansales-hero.webp",
+    portrait: false,
     eyebrow: "WELCOME TO DANSales",
     title: "FIND YOUR",
     highlight: "PERFECT DRIVE.",
@@ -13,6 +14,7 @@ const slides = [
   },
   {
     image: "/hero-interior-1.webp",
+    portrait: true,
     eyebrow: "EXPERIENCE LUXURY",
     title: "LUXURY IN",
     highlight: "EVERY DETAIL.",
@@ -21,6 +23,7 @@ const slides = [
   },
   {
     image: "/hero-interior-2.webp",
+    portrait: true,
     eyebrow: "DRIVE DIFFERENT",
     title: "WELCOME TO",
     highlight: "THE FUTURE.",
@@ -29,6 +32,7 @@ const slides = [
   },
   {
     image: "/hero-range-rover.webp",
+    portrait: true,
     eyebrow: "DISCOVER YOUR NEXT CAR",
     title: "YOUR STYLE.",
     highlight: "YOUR JOURNEY.",
@@ -45,9 +49,7 @@ export default function HeroSlider() {
   };
 
   const previous = () => {
-    setActive(
-      (current) => (current - 1 + slides.length) % slides.length
-    );
+    setActive((current) => (current - 1 + slides.length) % slides.length);
   };
 
   useEffect(() => {
@@ -59,25 +61,48 @@ export default function HeroSlider() {
   }, []);
 
   return (
-    <section className="relative min-h-[650px] overflow-hidden bg-[#05080C] md:min-h-[750px]">
+    <section className="relative min-h-[680px] overflow-hidden bg-[#05080C] sm:min-h-[720px] md:min-h-[760px]">
       {slides.map((slide, index) => (
         <div
           key={slide.image}
           className={`absolute inset-0 transition-opacity duration-1000 ${
             active === index ? "opacity-100" : "pointer-events-none opacity-0"
           }`}
+          aria-hidden={active !== index}
         >
-          <img
-            src={slide.image}
-            alt={`${slide.title} ${slide.highlight}`}
-            className="h-full w-full object-cover object-center"
-          />
+          {slide.portrait ? (
+            <>
+              <img
+                src={slide.image}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 h-full w-full scale-110 object-cover opacity-45 blur-2xl"
+                loading="lazy"
+              />
+              <img
+                src={slide.image}
+                alt="Luxury vehicle interior"
+                className="absolute inset-0 h-full w-full object-contain object-center md:object-right"
+                loading={index === 1 ? "eager" : "lazy"}
+                decoding="async"
+              />
+            </>
+          ) : (
+            <img
+              src={slide.image}
+              alt="DANSales premium vehicle showroom"
+              className="absolute inset-0 h-full w-full object-cover object-center"
+              fetchPriority="high"
+              decoding="async"
+            />
+          )}
         </div>
       ))}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#05080C]/95 via-[#05080C]/65 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#070B10] via-transparent to-black/20" />
 
-      <div className="relative z-10 mx-auto flex min-h-[650px] max-w-[1400px] items-center px-6 pb-24 pt-20 md:min-h-[750px] lg:px-12">
+      <div className="absolute inset-0 bg-gradient-to-r from-[#05080C]/95 via-[#05080C]/70 to-[#05080C]/20" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#070B10] via-transparent to-black/25" />
+
+      <div className="relative z-10 mx-auto flex min-h-[680px] max-w-[1400px] items-center px-6 pb-24 pt-20 sm:min-h-[720px] md:min-h-[760px] lg:px-12">
         <div className="max-w-3xl">
           <div className="mb-7 flex items-center gap-3">
             <span className="h-[2px] w-10 bg-[#42D6C0]" />
@@ -86,14 +111,14 @@ export default function HeroSlider() {
             </p>
           </div>
 
-          <h1 className="text-5xl font-black uppercase leading-[1.1] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
+          <h1 className="text-4xl font-black uppercase leading-[1.1] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
             {slides[active].title}
             <span className="block text-[#42D6C0]">
               {slides[active].highlight}
             </span>
           </h1>
 
-          <p className="mt-7 max-w-xl text-base leading-8 text-white/85 md:text-lg">
+          <p className="mt-7 max-w-xl text-base leading-8 text-white/90 md:text-lg">
             {slides[active].description}
           </p>
 
