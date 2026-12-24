@@ -1,0 +1,30 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "dansales",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-24",
+  "compatibility_flags": ["nodejs_compat"],
+  "upload_source_maps": true,
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "dansales"
+    }
+  ],
+  "vars": {
+    "SUPABASE_URL": "https://tonzzyyzpnanlsmuaihm.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_i1UiQQA4rOTW1Piflq13rg_dscSlnhH",
+    "NEXT_PUBLIC_SUPABASE_URL": "https://tonzzyyzpnanlsmuaihm.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_i1UiQQA4rOTW1Piflq13rg_dscSlnhH"
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}

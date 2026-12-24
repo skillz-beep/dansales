@@ -1,101 +1,91 @@
 # DANSales Website
 
-A responsive Next.js website for DANSales, a new and used vehicle sales business in Kigali, Rwanda.
+A responsive Next.js vehicle sales website for DANSales in Kigali, Rwanda.
 
-**Brand line:** Connect. Buy. Grow.
+**Brand:** Connect. Buy. Grow.
 
-## Requirements
+## Hosting
 
-- Node.js (LTS recommended)
-- npm
+The production target is Cloudflare Workers using the OpenNext Cloudflare adapter.
 
-## Run locally
+- Worker name: `dansales`
+- Workers.dev URL: `https://dansales.dansonskillz.workers.dev`
+- Build command: `npm install && npm run deploy` (or use the configured Workers Builds workflow)
+- The former Render deployment can remain available as a fallback until the Cloudflare deployment has been checked.
 
-\`\`\`bash
+## Local development
+
+```bash
 npm install
 cp .env.example .env.local
 npm run dev
-\`\`\`
+```
 
-Open [http://localhost:3000](http://localhost:3000).
+For Windows PowerShell use `npm.cmd` where required.
 
-For Windows PowerShell, use \`npm.cmd\` if script execution policy blocks \`npm\`:
+Set the four Supabase variables in `.env.local` using the Supabase project URL and publishable key. Never use a Supabase service-role key in the browser or in this repository.
 
-\`\`\`powershell
-npm.cmd install
-Copy-Item .env.example .env.local
-npm.cmd run dev
-\`\`\`
+## Cloudflare development
 
-Add the Supabase project URL and publishable key to \`.env.local\`. Never put a Supabase service-role or secret key in this website repository.
+- `npm run dev` — regular Next.js development server.
+- `npm run preview` — builds and previews using the Cloudflare Workers runtime.
+- `npm run deploy` — builds and deploys to the Cloudflare Worker.
+- `npm run cf-typegen` — generate Cloudflare environment types.
 
-## Production build
-
-\`\`\`bash
-npm run build
-npm start
-\`\`\`
-
-Render settings:
-
-- Build command: \`npm install && npm run build\`
-- Start command: \`npm start\`
-- Environment variables: \`SUPABASE_URL\` and \`SUPABASE_PUBLISHABLE_KEY\`
+The Wrangler config sets the Supabase URL and publishable key as public values. The publishable key is designed for use in browsers; database authorization is enforced by Supabase Row Level Security.
 
 ## Supabase backend
 
-The DANSales Supabase project stores the following:
+The project uses the existing Supabase project for:
 
-- \`public.vehicles\` — vehicle listings, prices, specifications, image URLs, availability and publishing status.
-- \`public.enquiries\` — customer enquiries submitted through the website.
-- Storage bucket \`vehicle-images\` — public vehicle image delivery; uploads and management are restricted to authenticated admin users.
+- `public.vehicles` — vehicle details, prices, photos, publishing status and availability.
+- `public.enquiries` — customer enquiries from the public website.
+- `vehicle-images` Storage bucket — public delivery for vehicle photos; upload, update and delete operations are restricted to administrator accounts.
 
-Row Level Security is enabled on both database tables. Public visitors can only read published and available vehicles and submit enquiries. Only authenticated users with \`app_metadata.role = admin\` can manage vehicle inventory or read/update enquiries.
+Row Level Security is enabled on both database tables. Public visitors can only read published and available vehicles and submit enquiries. Accounts with `app_metadata.role = admin` can manage all vehicles and view/update enquiries.
+
+## Admin portal
+
+Open `/admin` on the live website. An administrator can:
+
+- Sign in with Supabase email/password authentication.
+- Add, edit and delete vehicle listings.
+- Upload multiple JPG, PNG or WEBP photos (up to 10 MB each).
+- Set prices, vehicle specifications and descriptions.
+- Publish/unpublish vehicles and mark them available, reserved or sold.
+- View customer enquiries and update their status.
 
 ### Create the first administrator
 
 1. In Supabase, open **Authentication → Users** and create the administrator account.
-2. In **SQL Editor**, assign the admin role to that account by running the following query with the administrator's email:
+2. In **SQL Editor**, assign the administrator role to the exact account email:
 
-\`\`\`sql
+```sql
 update auth.users
 set raw_app_meta_data =
   coalesce(raw_app_meta_data, '{}'::jsonb) || '{"role":"admin"}'::jsonb
-where email = 'ADMIN_EMAIL';
-\`\`\`
+where lower(email) = lower('ADMIN_EMAIL');
+```
 
-3. Sign out and sign in again so the updated role appears in the authentication token.
+3. Sign out and sign in again so the new administrator role is included in the JWT.
 
-Do not assign the administrator role through editable user metadata.
+Do not assign the role through user-editable metadata. The admin interface checks the role and the database/storage policies enforce it independently.
 
-### Add vehicle inventory
+## Main files
 
-In Supabase, open **Table Editor → vehicles** and add a row. Set \`is_published\` to \`true\` and \`status\` to \`available\` when the listing is ready to appear on the website. Upload photos to the \`vehicle-images\` Storage bucket and paste their public URLs into the \`image_urls\` array.
+- `app/page.tsx` — public homepage
+- `app/admin/page.tsx` — admin route
+- `app/components/AdminDashboard.tsx` — protected admin user interface and vehicle uploader
+- `app/components/VehicleInventory.tsx` — public vehicle listings
+- `app/components/VehicleEnquiryForm.tsx` — customer enquiry form
+- `app/api/vehicles/route.ts` — public inventory endpoint
+- `app/api/enquiries/route.ts` — enquiry submission endpoint
+- `lib/supabase/browser.ts` — browser Supabase client
+- `wrangler.jsonc` — Cloudflare Workers configuration
+- `open-next.config.ts` — OpenNext Cloudflare adapter configuration
 
-The homepage automatically displays published, available vehicles. Enquiries submitted through the website are saved in the \`enquiries\` table.
-
-## Main project files
-
-- \`app/page.tsx\` — homepage and sections
-- \`app/components/HeroSlider.tsx\` — rotating hero slideshow
-- \`app/components/VehicleEnquiryForm.tsx\` — customer enquiry form
-- \`app/components/VehicleInventory.tsx\` — live Supabase vehicle listings
-- \`app/api/enquiries/route.ts\` — validated enquiry API
-- \`lib/supabase/rest.ts\` — server-side Supabase REST configuration
-- \`app/layout.tsx\` — site metadata and root layout
-- \`app/globals.css\` — global styles
-- \`public/\` — DANSales logo and slideshow photos
-
-## Business contact details
+## Business contact
 
 - Phone / WhatsApp: +250 791 831 378
 - Location: KK 6 Ave, Kigali, Rwanda
-- Opening hours: Monday–Saturday, 8:00 AM–6:00 PM
-
-## Notes
-
-Generated build output and installed dependencies are intentionally excluded from Git. Install dependencies with \`npm install\` after cloning the repository.
-
-## MISMA website widget
-
-The MISMA widget is loaded globally from `app/layout.tsx` using Next.js Script with the `afterInteractive` strategy, so it is available across all routes. Its site key and Supabase Edge Function endpoint are configured on that global script element.
+- Hours: Monday–Saturday, 8 AM–6 PM

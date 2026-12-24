@@ -99,6 +99,7 @@ export default function Home() {
               <a href="#benefits">Why Us</a>
               <a href="#about">About</a>
               <a href="#contact">Contact</a>
+              <a href="/admin">Admin portal</a>
               <a href={`https://wa.me/${phone}`} className="font-bold text-[#42D6C0]">
                 Contact Us →
               </a>
