@@ -79,6 +79,7 @@ export default function Home() {
             <a href="#vehicles" className="transition hover:text-[#42D6C0]">Vehicles</a>
             <a href="#benefits" className="transition hover:text-[#42D6C0]">Why Us</a>
             <a href="#about" className="transition hover:text-[#42D6C0]">About</a>
+            <a href="#news" className="transition hover:text-[#42D6C0]">News</a>
             <a href="#contact" className="transition hover:text-[#42D6C0]">Contact</a>
           </div>
 
@@ -98,6 +99,7 @@ export default function Home() {
               <a href="#vehicles">Vehicles</a>
               <a href="#benefits">Why Us</a>
               <a href="#about">About</a>
+              <a href="#news">News</a>
               <a href="#contact">Contact</a>
               <a href="/admin">Admin portal</a>
               <a href={`https://wa.me/${phone}`} className="font-bold text-[#42D6C0]">
@@ -215,6 +217,50 @@ export default function Home() {
               <p className="mt-1 text-sm text-slate-300">Connect. Buy. Grow.</p>
             </div>
           </div>
+        </div>
+      </section>
+
+
+      <section id="news" className="border-y border-white/5 bg-[#0D141D] px-5 py-20 lg:px-10">
+        <div className="mx-auto max-w-[1400px]">
+          <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#42D6C0]">DANSALES NEWS & INSIGHTS</p>
+              <h2 className="mt-3 text-3xl font-black md:text-4xl">Mobility news that moves us</h2>
+              <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-400">
+                Stories and developments shaping Rwanda's automotive and mobility future.
+              </p>
+            </div>
+            <span className="text-xs font-semibold uppercase tracking-widest text-slate-500">Featured story</span>
+          </div>
+
+          <article className="grid overflow-hidden rounded-2xl border border-white/10 bg-[#101923] md:grid-cols-2">
+            <a href="/news/rwanda-f1-grand-prix-bugesera" className="group relative min-h-[250px] overflow-hidden md:min-h-[360px]" aria-label="Read Rwanda's planned Formula 1 Grand Prix story">
+              <img
+                src="https://cevr.rw/_next/image?url=%2Fblogs%2Frwanda-set-to-make-history-with-african-grand-prix-in-bugesera%2Fcover.jpg&w=3840&q=75"
+                alt="Illustrative cover for Rwanda's planned Formula 1 Grand Prix in Bugesera"
+                className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+            </a>
+            <div className="flex flex-col justify-center p-7 sm:p-10">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#42D6C0]">RWANDA • MOTORSPORT</p>
+              <h3 className="mt-4 text-2xl font-black leading-tight sm:text-3xl">
+                Rwanda Set to Make History with Formula 1 African Grand Prix in Bugesera
+              </h3>
+              <p className="mt-4 text-sm leading-7 text-slate-400">
+                A landmark opportunity for Rwanda, African motorsport and the country's growing international profile.
+                Discover what the proposed circuit could mean for mobility, investment and local businesses.
+              </p>
+              <a
+                href="/news/rwanda-f1-grand-prix-bugesera"
+                className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-[#42D6C0] transition hover:gap-3 hover:text-white"
+              >
+                READ THE ARTICLE <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
         </div>
       </section>
 
